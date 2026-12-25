@@ -70,6 +70,8 @@ i=js.index("function init3D(");
 rep(";}scene.fog=new THREE.Fog('#060d1a',40,140);","}scene.fog=new THREE.Fog('#060d1a',40,140);") if ";}scene.fog=new THREE.Fog('#060d1a',40,140);" in js else None
 exec(open('render.py').read())
 exec(open('ui.py').read())
+exec(open('more.py').read())
+exec(open('more_3d.py').read())
 import os
 js=js.replace("win?'VICTOIRE':'DÉFAITE'","win?'Victoire':'Défaite'").replace("win?'#fff':","win?'#7ccf5b':")
 imp=open('../v6.html').read();imp=imp[imp.index('<script type="module">'):imp.index("{\nconst $=id=>")]

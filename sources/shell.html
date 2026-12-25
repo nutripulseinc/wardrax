@@ -177,9 +177,27 @@ i,em,u,s{font-style:normal;text-decoration:none}img{-webkit-user-drag:none;point
 #tl,#goal,#dock,#rotb,#squads{opacity:var(--op,1)}.noatk #atk{display:none}
 .lefty #app{flex-direction:row-reverse;padding-right:var(--sr)}.lefty #side{padding-right:0;padding-left:var(--sl);border-left:0;border-right:1px solid #000}.lefty #hud{--sl:0px}.lefty #tip{right:auto;left:8px}
 @media (max-width:780px){#otabs{width:104px}#otabs button{padding:0 10px;font-size:16px;height:42px}.tg{width:84px}.or{gap:4px 10px}}
+
+.mcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#000}#pop h4 span{color:var(--ink);font-weight:600}
+.mc{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px 9px;text-align:left;background:var(--p1);min-height:54px;align-content:center;color:var(--ink)}.mc b{font:700 15px/1.1 var(--cd)}.mc span{grid-column:1;font-size:12.500px;line-height:1.2;color:var(--dim)}.mc em{grid-column:2;grid-row:1/3;align-self:center;font:700 15px var(--cd);font-style:normal;color:var(--am);white-space:nowrap}.mc.off{opacity:.45}.mc.poor em{color:var(--bad)}.mc.done em{color:var(--ok)}.mc.run{background:#22312a}.mc i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:0 0}.mc:active{background:var(--ln)}
+#pop:has(.mcs){width:min(560px,100%)}
+#nbody{flex:1;overflow-y:auto;touch-action:pan-y;padding:12px 16px 14px;display:flex;flex-direction:column;gap:14px}#nbody h3{margin:0 0 4px;font:700 18px var(--cd)}#nbody p{margin:0;color:var(--dim);font-size:14px;line-height:1.35}
+#nbody input{height:46px;background:#0f1215;border:1px solid var(--ln);color:var(--ink);font:700 20px var(--cd);padding:0 12px;width:100%;min-width:0;border-radius:0;user-select:text;-webkit-user-select:text}#nbody input:focus{outline:2px solid var(--am);outline-offset:-1px}#nCode{text-transform:uppercase;letter-spacing:.2em}
+#nbody button{min-height:44px;padding:0 16px;font:700 16px var(--cd);background:var(--p3);color:var(--ink)}#nbody button.pri{background:var(--am);color:#171107}#nbody button:disabled{cursor:default}
+.nin{display:grid;grid-template-columns:auto minmax(0,260px);gap:12px;align-items:center;font:700 16px var(--cd)}.n2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.n2>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.n2>div+div{border-left:1px solid var(--p3);padding-left:22px}.nj{display:flex;gap:8px;width:100%}.nj button{flex:none}
+.nw{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}.nw b,.nc b{font:800 40px/1 var(--cd);letter-spacing:.14em;color:var(--am)}
+.nr{display:flex;gap:16px;align-items:stretch}.nc{display:flex;flex-direction:column;gap:6px;justify-content:center;flex:none}.nc span{font:600 14px var(--cd);color:var(--dim)}.nt{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.nt>div{background:#0f1215;padding:8px 12px;border-top:3px solid #4db8e8;min-width:0}.nt>.r{border-color:#e2483d}.nt h4{margin:0 0 4px;font:700 15px var(--cd);color:var(--dim)}.nt ul{margin:0;padding:0;list-style:none}.nt li{font:700 18px/1.5 var(--cd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nt li small{margin-left:8px;font:600 13px var(--cd);color:var(--ok)}#nbody .nt button{margin-top:4px;min-height:36px;font-size:14px;padding:0 10px}
+.ns{display:grid;gap:10px}.ns>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center}.ns label{font:700 15px var(--cd);color:var(--dim)}.ns .seg button{padding:0 6px;font-size:15px;line-height:1.05}.nm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#nbody .nm button{min-height:40px;padding:0 4px;font-size:14px;line-height:1.05}#nbody .nm button.on,#nbody .seg button.on{background:var(--am);color:#171107}
+.nf{display:flex;justify-content:space-between;align-items:center;gap:12px}.nmsg{color:var(--am)!important;min-height:1.2em}
+.tb .pl{width:clamp(180px,26vw,300px)}.tb .pl.on span{background:linear-gradient(#5f9fc4,#2a6592 52%,#1b4566);color:#f1f7fa}.tb .pl.on:active span{background:#3f7ea6}.tb .sd{width:clamp(96px,14vw,160px)}
+@media (max-height:470px){#mini{width:min(100%,27vh)}#tabs svg{width:17px;height:17px}#tabs button{gap:1px;min-height:0;font-size:11.500px}}
+@media (max-height:380px){#mini{width:min(100%,24vh)}#tabs svg{width:15px;height:15px}#tabs button{font-size:11px;gap:0}}
+.nf{position:sticky;bottom:-14px;margin:0 -16px;padding:8px 16px 10px;background:var(--p1);border-top:1px solid #000;z-index:1}.nf .pri{min-width:200px}
+@media (max-height:470px){#nbody{gap:10px;padding-top:10px}.nc b{font-size:32px}.nt li{font-size:16px;line-height:1.35}.ns{gap:8px}#nbody button{min-height:40px}}
+.mcs .mc:last-child:nth-child(odd){grid-column:1/-1}#hud:has(#orbB.on) #eva{max-width:calc(100% - 298px - var(--sl) - 92px)}
 </style></head><body>
 <div id="title"><div id="art" role="img" aria-label="Wardrax"><div></div><canvas id="fx" width="896" height="504"></canvas></div>
-<div class="tb"><button class="sd" data-pan="help">Commandes</button><button class="pl" id="bPlay" disabled><span>Chargement</span></button><button class="sd r" data-pan="opt">Options</button></div></div>
+<div class="tb"><button class="sd" data-pan="opt">Options</button><button class="pl" id="bPlay" disabled><span>Chargement</span></button><button class="pl on" data-pan="net"><span>En ligne</span></button><button class="sd r" data-pan="help">Commandes</button></div></div>
 <div id="app">
 <div id="view">
   <canvas id="gl"></canvas><canvas id="game"></canvas>
@@ -196,7 +214,7 @@ i,em,u,s{font-style:normal;text-decoration:none}img{-webkit-user-drag:none;point
 </div>
 <aside id="side">
   <div id="eco"><div class="crw"><i class="gem"></i><b id="cr">0</b></div><div id="pow"><div><svg viewBox="0 0 24 24"><path d="M14 1L4 14h7l-1 9L20 10h-7z"/></svg><span id="powtxt">0/0</span></div><p><i id="powfill"></i></p></div></div>
-  <div id="prod"><div id="tabs"><button data-c="build" class="on" data-i="build"><span>Base</span></button><button data-c="def" data-i="def"><span>Défense</span></button><button data-c="inf" data-i="inf"><span>Soldats</span></button><button data-c="veh" data-i="veh"><span>Blindés</span></button><button data-c="air" data-i="air"><span>Avions</span></button></div><div id="items"></div></div>
+  <div id="prod"><div id="tabs"><button data-c="build" class="on" data-i="build"><span>Base</span></button><button data-c="def" data-i="def"><span>Défense</span></button><button data-c="inf" data-i="inf"><span>Soldats</span></button><button data-c="veh" data-i="veh"><span>Blindés</span></button><button data-c="air" data-i="air"><span>Avions</span></button><button data-c="hel" data-i="hel"><span>Hélicos</span></button></div><div id="items"></div></div>
   <div id="mmw"><canvas id="mini"></canvas><div class="mmoff">Radar hors ligne</div></div>
 </aside>
 </div>
@@ -208,6 +226,7 @@ i,em,u,s{font-style:normal;text-decoration:none}img{-webkit-user-drag:none;point
 <div class="ovl hide" id="pause"><div class="box"><h2>Pause</h2><div class="bt"><button class="pri" id="pRes">Reprendre</button><button data-pan="opt">Options</button><button data-pan="help">Commandes</button><button id="pQuit">Quitter la mission</button></div></div></div>
 <div class="ovl hide" id="end"><div class="box"><h2 id="endt">Victoire</h2><p id="ends"></p><div class="stats" id="endstats"></div><div class="bt"><button class="pri" id="bAgain">Rejouer</button><button id="bEndMenu">Choisir une autre carte</button></div></div></div>
 <div class="pan" id="opt"><div class="sheet op"><h2>Options<button data-pan="" aria-label="Fermer" data-i="x"></button></h2><div class="ob"><div id="otabs"></div><div id="obody"></div></div></div></div>
+<div class="pan" id="net"><div class="sheet op"><h2>Jouer en ligne<button data-pan="" aria-label="Fermer" data-i="x"></button></h2><div id="nbody"></div></div></div>
 <div class="pan" id="help"><div class="sheet"><h2>Commandes<button data-pan="" aria-label="Fermer" data-i="x"></button></h2><div class="bd"><div class="keys">
   <div><b>1. Choisir des troupes</b>En bas, chaque carte est un groupe : Tous, Soldats, Blindés, Commando, Titan… Touche la carte, tout le groupe est sélectionné.</div>
   <div><b>2. Donner un ordre</b>Touche le sol pour les envoyer. Touche un ennemi pour l’attaquer.</div>
@@ -216,6 +235,9 @@ i,em,u,s{font-style:normal;text-decoration:none}img{-webkit-user-drag:none;point
   <div><b>Retrouver un groupe</b>Touche une deuxième fois sa carte : la vue va dessus.</div>
   <div><b>Construire</b>Touche une image à droite. Quand elle affiche PRÊT, touche-la puis touche le sol. Appui long pour annuler.</div>
   <div><b>Bouger la vue</b>Glisse avec un doigt. Avec deux doigts, zoome et tourne. La petite carte t’emmène ailleurs.</div>
+  <div><b>Modules</b>Touche un de tes bâtiments, puis Modules : portée, cadence, énergie, blindage… Les pièces apparaissent dessus.</div>
+  <div><b>Recherches</b>Construis l’arsenal et touche-le pour améliorer toute ton armée.</div>
+  <div><b>Galons</b>Une unité qui détruit des ennemis monte en grade : plus solide, elle tape plus fort.</div>
   <div><b>Ingénieur</b>Envoie-le sur un bâtiment ennemi pour le capturer.</div></div></div></div></div></div>
 <div id="rot"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="14"/><path d="M4 15c0 4 4 6 8 6M4 15l-1.500 2.500M4 15l2.500 1"/></svg><b>Tourne ton téléphone</b><p>Wardrax se joue à l’horizontale.</p></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
