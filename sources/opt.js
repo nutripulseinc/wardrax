@@ -1,11 +1,11 @@
 /* réglages, gardés sur l'appareil */
 const ODEF={wait:0,wf:1,ws:1,cr:3000,gain:1,bld:1,speed:1,fog:1,rep:0,apause:1,tips:1,
- mus:1,mvol:35,mou:0,mord:0,mfade:8,mmix:1,mduck:1,mpau:1,mbas:0,mtre:0,t0:1,t1:1,t2:1,t3:1,t4:1,t5:1,
+ mus:1,mvol:35,mou:0,mord:0,mfade:8,mmix:1,mduck:1,mpau:1,mbas:0,mtre:0,t0:1,t1:1,t2:1,t3:1,t4:1,t5:1,t6:1,tv7:1,
  vgen:100,vol:70,vtir:100,vboom:100,vui:100,pano:1,
  res:100,sh:-1,aa:-1,bloom:100,lum:100,con:100,sat:100,part:1,eclat:1,trace:1,shake:1,lim:0,auto:1,fps:0,
  big:0,opa:100,mini:1,bars:0,atk:1,tt:1,sq:0,gauche:0,col:0,cole:0,
  pan:100,inv:0,zv:100,z0:1,twist:1,rot:0,dbl:1,lp:470,vib:1},OPT={...ODEF};
-try{const o=JSON.parse(localStorage.getItem('wx_opt')||'{}');for(const k in ODEF)if(typeof o[k]==='number')OPT[k]=o[k]}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('wx_opt')||'{}');for(const k in ODEF)if(typeof o[k]==='number')OPT[k]=o[k];if(!o.tv7)for(let i=0;i<7;i++)OPT['t'+i]=1}catch(e){}
 const ON=[[1,'Oui'],[0,'Non']],PC=(a,b,s=5)=>({a,b,s,u:' %'}),DB={a:-10,b:10,s:1,u:' dB'};
 const OSPEC={
  jeu:['Partie',[
@@ -48,7 +48,7 @@ function applyOpt(){const c=document.body.classList,D=document.documentElement.s
 
 /* ---------- musique : deux platines et un mélange calé sur le temps ---------- */
 /* fichier, titre, entrée, sortie (s), tempo */
-const TRK=[['mw1a','Military War, version 1',.03,104.03,120],['mw1b','Military War, version 2',.03,90.03,120],['mw2a','Military War 2, version 1',.03,98.03,120],['mw2b','Military War 2, version 2',.345,90.345,120],['mw3','Military War 3',0,62,0],['marais','La fille du marais',0,193.4,0]];
+const TRK=[['mw1a','Military War, version 1',.03,104.03,120],['mw1b','Military War, version 2',.03,90.03,120],['mw2a','Military War 2, version 1',.03,98.03,120],['mw2b','Military War 2, version 2',.345,90.345,120],['mw3','Military War 3, version 1',0,62,0],['mw3b','Military War 3, version 2',0,54,0],['mw4','Military War 4',.03,100.355,120,.355]];
 const MU={d:[],cur:0,i:-1,nx:-1,bag:[],url:new Map(),bus:null,run:false,user:false,busy:0,hit:-9,vol:-1,err:0,tok:0,xEnd:0,pt:0};
 const trOn=()=>{const a=TRK.map((_,i)=>i).filter(i=>OPT['t'+i]);return a.length?a:TRK.map((_,i)=>i)};
 function musInit(){if(MU.bus||!AC)return;const A=AC,b=A.createGain(),lo=A.createBiquadFilter(),hi=A.createBiquadFilter();b.gain.value=0;lo.type='lowshelf';lo.frequency.value=140;hi.type='highshelf';hi.frequency.value=5000;b.connect(lo);lo.connect(hi);hi.connect(MST);Object.assign(MU,{bus:b,lo,hi});
@@ -62,14 +62,16 @@ function musNext(step=1){const a=trOn(),c=MU.i;if(OPT.mord===2&&c>=0&&step===0)r
 async function musLoad(i){const t=++MU.tok,B=MU.d[1-MU.cur];MU.busy=1;MU.nx=i;B.ready=false;B.live=false;B.el.pause();
  try{const u=await musUrl(i);if(t!==MU.tok)return false;B.i=i;B.el.playbackRate=1;B.el.src=u;await new Promise((ok,no)=>{B.el.onloadeddata=ok;B.el.onerror=no;B.el.load()});if(t!==MU.tok)return false;await new Promise(ok=>{B.el.onseeked=ok;B.el.currentTime=TRK[i][2]+.0001;setTimeout(ok,600)});if(t!==MU.tok)return false;B.ready=true;MU.err=0;return true}
  catch(e){if(t===MU.tok){MU.err=AC.currentTime+20;MU.nx=-1}musUI();return false}finally{if(t===MU.tok)MU.busy=0}}
+/* certains morceaux décalent leur temps fort en deuxième moitié */
+const cueOut=(q,c)=>q[5]!==undefined&&c>64?q[5]:q[2];
 function musMix(F,cut){const A=MU.d[MU.cur],B=MU.d[1-MU.cur],t=AC.currentTime,a=TRK[A.i],b=TRK[B.i],first=!A.live,sync=OPT.mmix&&!first&&a[4]&&a[4]===b[4];
- if(sync&&cut)B.el.currentTime=b[2]+((A.el.currentTime-a[2])%2+2)%2;
+ if(sync&&cut)B.el.currentTime=b[2]+((A.el.currentTime-cueOut(a,A.el.currentTime))%2+2)%2;
  B.live=true;B.ready=false;if(MU.run)B.el.play().catch(()=>{});
  const N=33,up=new Float32Array(N),dn=new Float32Array(N),h1=new Float32Array(N),h2=new Float32Array(N);for(let i=0;i<N;i++){const p=i/(N-1);up[i]=Math.sin(p*Math.PI/2);dn[i]=Math.cos(p*Math.PI/2);h1[i]=10*34**clamp(1.25-p*2.5,0,1);h2[i]=10*34**clamp(p*2.5-1.25,0,1)}
  for(const d of [A,B]){d.g.gain.cancelScheduledValues(0);d.f.frequency.cancelScheduledValues(0);d.f.frequency.value=10}
  if(first){B.g.gain.setValueAtTime(0,t);B.g.gain.linearRampToValueAtTime(1,t+2.5);A.g.gain.value=0}
  else{A.g.gain.setValueCurveAtTime(dn,t,F);B.g.gain.setValueCurveAtTime(up,t,F);if(OPT.mmix){B.f.frequency.setValueCurveAtTime(h1,t,F);A.f.frequency.setValueCurveAtTime(h2,t,F)}
-  if(sync)setTimeout(()=>{let e=((B.el.currentTime-b[2])-(A.el.currentTime-a[2]))%2;if(e>1)e-=2;if(e<-1)e+=2;MU.sync=e;if(Math.abs(e)>.004&&Math.abs(e)<.15){B.el.playbackRate=1-e;setTimeout(()=>{B.el.playbackRate=1},1000)}},350)}
+  if(sync)setTimeout(()=>{let e=((B.el.currentTime-b[2])-(A.el.currentTime-cueOut(a,A.el.currentTime)))%2;if(e>1)e-=2;if(e<-1)e+=2;MU.sync=e;if(Math.abs(e)>.004&&Math.abs(e)<.15){B.el.playbackRate=1-e;setTimeout(()=>{B.el.playbackRate=1},1000)}},350)}
  MU.cur=1-MU.cur;MU.i=B.i;MU.nx=-1;MU.xEnd=first?0:t+F;MU.old=first?null:A;musUI()}
 async function musGo(i){if(!AC)initAudio();if(!AC)return;musInit();MU.user=false;MU.err=0;if(!OPT.mus){OPT.mus=1;applyOpt()}if(MU.old)musDrop();if(await musLoad(i))musMix(2.5,true)}
 function musDrop(){const o=MU.old;MU.old=null;MU.xEnd=0;if(!o)return;o.live=false;o.el.pause();o.g.gain.cancelScheduledValues(0);o.g.gain.value=0;const c=MU.d[MU.cur];c.g.gain.cancelScheduledValues(0);c.g.gain.value=1;c.f.frequency.cancelScheduledValues(0);c.f.frequency.value=10}
