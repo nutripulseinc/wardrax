@@ -1,0 +1,29 @@
+# équipement et marquages des blindés
+rep("function tank(b,t,L,z,w,o={}){","""const DIG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
+/* numéro peint, en segments, posé sur un flanc */
+function num(b,s,x,y,z,sd,h=.044){const e=h*.13,w=h*.5,C='#d8d2bd';for(let k=0;k<s.length;k++){const X=x+sd*(k-(s.length-1)/2)*w*1.5,D=DIG[+s[k]],q=(on,a,c,W,H)=>{if(on==='1')b.box(W,H,.003,X+a*sd,y+c,z,C,{nc:1})};q(D[0],0,h/2,w,e);q(D[1],-w/2,h/4,e,h/2);q(D[2],w/2,h/4,e,h/2);q(D[3],0,0,w,e);q(D[4],-w/2,-h/4,e,h/2);q(D[5],w/2,-h/4,e,h/2);q(D[6],0,-h/2,w,e)}}
+function kitTank(b,t,L,W,y){const P=PAL,n=String(10+Math.round(L*97)%89);for(const s of [-1,1]){num(b,n,-L*.02,.128+y,s*(W/2+.0195),s);
+  b.box(.036,.05,.022,-L/2+.17,.252+y,s*(W/2-.03),'#5c5f4a',{nc:1}).box(.036,.05,.022,-L/2+.212,.252+y,s*(W/2-.03),'#6d6448',{nc:1}).box(.09,.006,.026,-L/2+.19,.262+y,s*(W/2-.03),P.dk).cyl(.006,.006,.012,-L/2+.17,.282+y,s*(W/2-.03),P.dk,{seg:6})}
+ b.li(L*.2,.244+y,W/2-.05,L*.2,.244+y,W/2-.155,.017,.017,'#7a6f50',{nj:1,seg:9}).box(.036,.006,.012,L*.2,.246+y,W/2-.08,P.dk).box(.036,.006,.012,L*.2,.246+y,W/2-.125,P.dk);
+ const q=[[-L*.3,.243],[-L*.12,.238],[L*.05,.238],[L*.16,.243]];for(let i=0;i<3;i++)b.li(q[i][0],q[i][1]+y,-(W/2-.052),q[i+1][0],q[i+1][1]+y,-(W/2-.052),.006,.006,P.lt,{seg:6});
+ for(const s of [-1,1])b.box(.05,.0035,.012,L/2-.115,.2175+y,s*.024,'#d8d2bd',{ry:s*.8,rz:-.33,nc:1})}
+function tank(b,t,L,z,w,o={}){kitTank(b,t,L,z*2+w,o.y||0);""")
+# soldats : repères de camp visibles d'en haut
+rep("for(const s of [-1,1])b.box(.022,.026,.008,-.002,.412,s*.045,P.dk);","b.box(.06,.006,.016,-.004,.4695,0,a,N).box(.05,.004,.05,-.082,.3745,0,a,N);for(const s of [-1,1])b.box(.022,.026,.008,-.002,.412,s*.045,P.dk);")
+# drone d'attaque
+i=js.index(" case 'adrone':air=1;");j=js.index("\n",i)
+js=js[:i]+""" case 'adrone':air=1;b.lo([[-.15,.03,.024,.004,2.6],[-.07,.062,.04,.006,3],[.05,.06,.038,.004,3],[.13,.034,.024,-.004,2.4],[.165,.01,.008,-.008]],p,{seg:16}).pl([[.05,-.036],[.05,.036],[-.1,.044],[-.1,-.044]],.014,.043,p2,{b:.004}).box(.05,.004,.05,-.03,.0585,0,a,{nc:1}).box(.07,.022,.036,.02,-.044,0,P.dk).cyl(.0065,.0065,.12,.1,-.046,.008,P.bl,{rz:PI/2,seg:7}).cyl(.0065,.0065,.12,.1,-.046,-.008,P.bl,{rz:PI/2,seg:7}).sph(.026,.118,-.03,0,P.dk,{seg:11,seg2:8}).sph(.014,.138,-.034,0,GLS,{seg:8,seg2:6,...G}).cyl(.018,.02,.012,.0,.064,0,P.bl,{seg:12}).box(.003,.07,.003,-.1,.08,.022,P.bl).box(.003,.07,.003,-.1,.08,-.022,P.bl).box(.012,.018,.05,-.148,.006,0,P.dk).gbox(.004,.01,.036,-.156,.006,0,'#ff5a3a',1.6).gsph(.007,.05,.03,.058,TG[t],2.2).gsph(.007,.05,.03,-.058,TG[t],2.2);
+  for(const [x,z] of [[.15,.16],[-.15,.16],[.15,-.16],[-.15,-.16]]){b.li(x*.28,.014,z*.32,x,.022,z,.015,.011,p2,{nj:1}).li(x*.3,.002,z*.34,x*.92,.012,z*.92,.005,.005,P.bl,{nj:1,seg:5}).tor(.086,.0085,x,.028,z,p2,{seg:20}).tor(.086,.0095,x,.02,z,P.dk,{seg:14}).cyl(.018,.02,.036,x,.02,z,P.gm,{seg:12}).cyl(.012,.018,.012,x,-.003,z,P.dk,{seg:10}).box(.16,.004,.005,x,.012,z,P.dk).box(.005,.004,.16,x,.012,z,P.dk).li(x*.62,.008,z*.6,x*.72,-.085,z*.7,.005,.004,P.bl,{nj:1,seg:5})}for(const s of [-1,1]){b.box(.04,.012,.02,.01,-.012,s*.068,P.gm);msl(b,.02,-.03,s*.074,.13,.0125)}
+  rot=[[.15,.16],[-.15,.16],[.15,-.16],[-.15,-.16]].map(q=>[MB().geo(new THREE.BoxGeometry(.152,.004,.017),0,0,0,P.dk).geo(new THREE.BoxGeometry(.017,.004,.152),0,0,0,P.dk).geo(new THREE.BoxGeometry(.018,.0045,.017),.067,0,0,'#c9861f').geo(new THREE.BoxGeometry(.018,.0045,.017),-.067,0,0,'#c9861f').cyl(.01,.013,.016,0,.004,0,P.lt,{seg:9}).done(),q[0],.045,q[1]]);break;"""+js[j:]
+# tuyères en dégradé, poussière de chenilles, feux clignotants
+rep("flmG=new THREE.ConeGeometry(1,1,10,1,true).translate(0,-.5,0).rotateZ(-Math.PI/2);","{flmG=new THREE.ConeGeometry(1,1,12,4,true).translate(0,.5,0).rotateZ(Math.PI/2);const p=flmG.attributes.position,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const u=clamp(1+p.getX(i),0,1);c[i*3]=2.6*u*u;c[i*3+1]=1.05*u**3;c[i*3+2]=.5*u**6}flmG.setAttribute('color',new THREE.BufferAttribute(c,3))}")
+rep("toneMapped:false,color:new THREE.Color('#ff8a3a').multiplyScalar(1.7)}))","toneMapped:false,vertexColors:true}))")
+rep("addTrack(e.x,e.y,e.rad/T*1.25,e.ang)}","addTrack(e.x,e.y,e.rad/T*1.25,e.ang);if(G.fx.length<420){const c='#'+uDust.value.getHexString();for(const s of [-1,1])G.fx.push({k:'s',x:e.x-Math.cos(e.ang)*e.rad*.9-Math.sin(e.ang)*e.rad*.5*s,y:e.y-Math.sin(e.ang)*e.rad*.9+Math.cos(e.ang)*e.rad*.5*s,a:3,va:7,vx:-Math.cos(e.ang)*9,vy:-Math.sin(e.ang)*9,l:.9,ml:.9,s:5+Math.random()*3,c,dz:1})}}")
+rep("rgb(f.c),f.c==='#ff7a2a'||f.c==='#ffc45a'?3.4:2.2,f.s*(1.8-al)*.075,al*.8)","rgb(f.c),f.dz?1.15:f.c==='#ff7a2a'||f.c==='#ffc45a'?3.4:2.2,f.s*(1.8-al)*.075,f.dz?al*.3:al*.8)")
+rep("  if(e.d.jet&&e.mv&&JETS[e.k])","  if(e.air&&(now*1.1+e.id*.37)%1<.09){pAdd(ptsA,x/T,h+.14,y/T,rgb(TEAMC[e.team]),3.5,.34,1);pAdd(ptsA,x/T,h+.14,y/T,rgb('#ffffff'),2.5,.1,1)}\n  if(e.d.jet&&e.mv&&JETS[e.k])")
+# quitter l'application
+rep("$('pQuit').onclick=","""function quitApp(){panel('');OPT.mus&&(MU.user=true);try{if(RM.code)leave()}catch(e){}paused=true;const c=$('bye');c.classList.add('on');if(AC)AC.suspend().catch(()=>{});(document.exitFullscreen&&document.fullscreenElement?document.exitFullscreen():Promise.resolve()).catch(()=>{}).then(()=>{setTimeout(()=>window.close(),60)})}
+$('bStay').onclick=()=>{$('bye').classList.remove('on');if(AC)AC.resume().catch(()=>{});MU.user=false;paused=false;goFull();toMenu()};
+for(const b of document.querySelectorAll('[data-quit]'))b.onclick=()=>{sfx('ui');$('qtx').textContent=demo?'À bientôt sur le champ de bataille.':NET.on?'Tu vas quitter la partie en ligne.':'La mission en cours sera perdue.';panel('quit')};
+$('bBye').onclick=()=>{$('pause').classList.add('hide');quitApp()};
+$('pQuit').onclick=""")
