@@ -196,6 +196,12 @@ i,em,u,s{font-style:normal;text-decoration:none}img{-webkit-user-drag:none;point
 .nf{position:sticky;bottom:-14px;margin:0 -16px;padding:8px 16px 10px;background:var(--p1);border-top:1px solid #000;z-index:1}.nf .pri{min-width:200px}
 @media (max-height:470px){#nbody{gap:10px;padding-top:10px}.nc b{font-size:32px}.nt li{font-size:16px;line-height:1.35}.ns{gap:8px}#nbody button{min-height:40px}}
 .mcs .mc:last-child:nth-child(odd){grid-column:1/-1}#hud:has(#orbB.on) #eva{max-width:calc(100% - 298px - var(--sl) - 92px)}
+/* marge pour les coins arrondis de l’écran */
+:root{--rr:max(var(--sr),16px);--rl:max(var(--sl),16px)}
+#side{width:calc(clamp(196px,23vw,264px) + var(--rr));padding-right:var(--rr)}.lefty #side{padding-right:0;padding-left:var(--rl);width:calc(clamp(196px,23vw,264px) + var(--rl))}
+@media (max-width:780px){#side{width:calc(190px + var(--rr))}.lefty #side{width:calc(190px + var(--rl))}}
+.mmoff{right:var(--rr)}.lefty .mmoff{right:0;left:var(--rl)}
+#eco{gap:0 10px;margin-right:calc(-1*var(--rr));padding-right:calc(var(--rr) + 8px)}#mmw{margin-right:calc(-1*var(--rr));padding-right:var(--rr)}.lefty #eco{margin:0 0 0 calc(-1*var(--rl));padding-right:10px;padding-left:calc(var(--rl) + 8px)}.lefty #mmw{margin:0 0 0 calc(-1*var(--rl));padding-right:0;padding-left:var(--rl)}#eco .crw{flex:none}#pow{min-width:64px;justify-self:end;width:min(100%,92px)}#pow>div{justify-content:flex-end;gap:4px;white-space:nowrap}
 </style></head><body>
 <div id="title"><div id="art" role="img" aria-label="Wardrax"><div></div><canvas id="fx" width="896" height="504"></canvas></div>
 <div class="tb"><button class="sd" data-pan="opt">Options</button><button class="pl" id="bPlay" disabled><span>Chargement</span></button><button class="pl on" data-pan="net"><span>En ligne</span></button><button class="sd r" data-pan="help">Commandes</button></div></div>
