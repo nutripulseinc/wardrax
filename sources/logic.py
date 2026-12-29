@@ -74,6 +74,7 @@ exec(open('more.py').read())
 exec(open('more_3d.py').read())
 exec(open('pro.py').read())
 exec(open('cine.py').read())
+exec(open('big.py').read())
 import os
 js=js.replace("win?'VICTOIRE':'DÉFAITE'","win?'Victoire':'Défaite'").replace("win?'#fff':","win?'#7ccf5b':")
 imp=open('../v6.html').read();imp=imp[imp.index('<script type="module">'):imp.index("{\nconst $=id=>")]
