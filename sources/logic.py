@@ -73,10 +73,11 @@ exec(open('ui.py').read())
 exec(open('more.py').read())
 exec(open('more_3d.py').read())
 exec(open('pro.py').read())
+exec(open('cine.py').read())
 import os
 js=js.replace("win?'VICTOIRE':'DÉFAITE'","win?'Victoire':'Défaite'").replace("win?'#fff':","win?'#7ccf5b':")
 imp=open('../v6.html').read();imp=imp[imp.index('<script type="module">'):imp.index("{\nconst $=id=>")]
-imp=imp.replace('import {SMAAPass}',"import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';\nimport {SMAAPass}")
+imp=imp.replace('import {SMAAPass}',"import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';\nimport {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';\nimport {SMAAPass}")
 exec(open('logo.py').read())
 html=open('shell.html').read().replace('/*SCRIPT*/',imp+js+'</script>').replace('/*EMB*/',EMBS).replace('/*WORD*/',WORD)
 import base64 as _b;html=html.replace('/*KEY*/','data:image/avif;base64,'+_b.b64encode(open('key.avif','rb').read()).decode())
