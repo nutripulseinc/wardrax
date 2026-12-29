@@ -56,4 +56,4 @@ rep("if(n==='opt')syncOpt()}","if(n==='opt')syncOpt();if(n==='net'){nk='';netUI(
 rep("/* ---------- son ---------- */",open('net.js').read()+"/* ---------- son ---------- */")
 rep("['plasma',3.8,-2.6],['flak',5.6,3.4]","['teslat',3.8,-2.6],['flak',5.6,3.4]")
 rep("['rail',-5.6,-3.6],['mecha',-2.7,-.8]","['spider',-5.6,-3.6],['mecha',-2.7,-.8]")
-rep("window.__ts={","window.__ts={NET,RM,s2w,setQuality,CIN,BD,UD,LISTS,addMod,research,refitAll,useGun,spawnU,spawnB,placeB,canPlace,enqueue,netUI,")
+rep("window.__ts={","window.__ts={NET,RM,wld:()=>world,s2w,setQuality,CIN,BD,UD,LISTS,addMod,research,refitAll,useGun,spawnU,spawnB,placeB,canPlace,enqueue,netUI,")
